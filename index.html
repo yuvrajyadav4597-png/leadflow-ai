@@ -1,1 +1,119 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeadFlow AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f5fa;
+  color: #18243a;
+}
+header {
+  background: #101c35;
+  color: white;
+  padding: 22px;
+}
+header h2 { margin: 0; }
+main { padding: 20px; max-width: 900px; margin: auto; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.card {
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+}
+.number { font-size: 27px; font-weight: bold; }
+button {
+  background: #2864e8;
+  color: white;
+  border: 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+}
+.lead {
+  background: white;
+  padding: 14px;
+  margin-top: 10px;
+  border-radius: 9px;
+}
+@media(min-width:600px) {
+  .cards { grid-template-columns: repeat(4, 1fr); }
+}
+</style>
+</head>
+<body>
+<header>
+  <h2>LeadFlow AI</h2>
+  <p>Lead Management Dashboard</p>
+</header>
+
+<main>
+  <h2>Overview</h2>
+  <div class="cards">
+    <div class="card">Total Leads<div class="number" id="total">3</div></div>
+    <div class="card">New Leads<div class="number" id="new">2</div></div>
+    <div class="card">Contacted<div class="number">1</div></div>
+    <div class="card">Converted<div class="number">0</div></div>
+  </div>
+
+  <h2>Add New Lead</h2>
+  <div class="card">
+    <input id="name" placeholder="Customer name">
+    <input id="phone" placeholder="Phone number">
+    <input id="interest" placeholder="Interested property">
+    <button onclick="addLead()">Add Lead</button>
+  </div>
+
+  <h2>Recent Leads</h2>
+  <div id="leads">
+    <div class="lead">Rahul Sharma — New</div>
+    <div class="lead">Aman Verma — Contacted</div>
+    <div class="lead">Priya Singh — New</div>
+  </div>
+</main>
+
+<script>
+function addLead() {
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const interest = document.getElementById('interest').value.trim();
+
+  if (!name || !phone || !interest) {
+    alert('Please complete all fields.');
+    return;
+  }
+
+  const lead = document.createElement('div');
+  lead.className = 'lead';
+  lead.textContent = name + ' — New — ' + interest;
+  document.getElementById('leads').prepend(lead);
+
+  document.getElementById('total').textContent =
+    Number(document.getElementById('total').textContent) + 1;
+  document.getElementById('new').textContent =
+    Number(document.getElementById('new').textContent) + 1;
+
+  document.getElementById('name').value = '';
+  document.getElementById('phone').value = '';
+  document.getElementById('interest').value = '';
+}
+</script>
+</body>
+  </html>
+      
